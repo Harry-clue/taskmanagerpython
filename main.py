@@ -1,24 +1,18 @@
-import sys
+import importlib.util
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_task_utils_path = Path(__file__).resolve().with_name("task_utils.py")
+_task_utils_spec = importlib.util.spec_from_file_location("_task_utils", _task_utils_path)
+if _task_utils_spec is None or _task_utils_spec.loader is None:
+    raise ImportError("Could not load task_utils.py")
+_task_utils = importlib.util.module_from_spec(_task_utils_spec)
+_task_utils_spec.loader.exec_module(_task_utils)
 
-try:
-    from .task_utils import (
-        add_task,
-        mark_task_as_complete,
-        view_pending_tasks,
-        calculate_progress,
-        check_number_of_tasks
-    )
-except ImportError:
-    from task_utils import (
-        add_task,
-        mark_task_as_complete,
-        view_pending_tasks,
-        calculate_progress,
-        check_number_of_tasks
-    )
+add_task = _task_utils.add_task
+mark_task_as_complete = _task_utils.mark_task_as_complete
+view_pending_tasks = _task_utils.view_pending_tasks
+calculate_progress = _task_utils.calculate_progress
+check_number_of_tasks = _task_utils.check_number_of_tasks
 
 # Define the main function
 def main():

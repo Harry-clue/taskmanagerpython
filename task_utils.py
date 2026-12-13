@@ -1,15 +1,16 @@
-try:
-    from .validation import (
-        validate_task_due_date,
-        validate_task_description,
-        validate_task_title
-    )
-except ImportError:
-    from validation import (
-        validate_task_due_date,
-        validate_task_description,
-        validate_task_title
-    )
+import importlib.util
+from pathlib import Path
+
+_validation_path = Path(__file__).resolve().with_name("validation.py")
+_validation_spec = importlib.util.spec_from_file_location("_validation", _validation_path)
+if _validation_spec is None or _validation_spec.loader is None:
+    raise ImportError("Could not load validation.py")
+_validation = importlib.util.module_from_spec(_validation_spec)
+_validation_spec.loader.exec_module(_validation)
+
+validate_task_due_date = _validation.validate_task_due_date
+validate_task_description = _validation.validate_task_description
+validate_task_title = _validation.validate_task_title
 
 
 # Define tasks list
