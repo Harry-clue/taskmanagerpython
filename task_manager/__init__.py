@@ -1,7 +1,6 @@
 from .task_utils import (
     add_task,
     calculate_progress,
-    check_number_of_tasks,
     mark_task_as_complete,
     view_pending_tasks,
 )
@@ -14,7 +13,6 @@ from .validation import (
 __all__ = [
     "add_task",
     "calculate_progress",
-    "check_number_of_tasks",
     "mark_task_as_complete",
     "validate_due_date",
     "validate_task_description",

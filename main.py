@@ -1,7 +1,6 @@
 from task_manager.task_utils import (
     add_task,
     calculate_progress,
-    check_number_of_tasks,
     mark_task_as_complete,
     view_pending_tasks,
 )
@@ -14,9 +13,8 @@ def main():
         print("2. Mark Task as Complete")
         print("3. View Pending Tasks")
         print("4. View Progress")
-        print("5. Check Number of Tasks")
-        print("6. Exit")
-        choice = input("Enter your choice (1-6): ")
+        print("5. Exit")
+        choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
             title = input("Enter task title: ")
@@ -37,8 +35,6 @@ def main():
         elif choice == "4":
             print(f"Progress: {calculate_progress():.2f}%")
         elif choice == "5":
-            print(f"Number of tasks: {check_number_of_tasks()}")
-        elif choice == "6":
             print("Exiting the program...")
             break
         else:

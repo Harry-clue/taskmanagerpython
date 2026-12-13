@@ -64,9 +64,3 @@ def calculate_progress(task_list=None):
 
     completed_tasks = sum(1 for task in task_list if task["completed"])
     return (completed_tasks / total_tasks) * 100
-
-
-def check_number_of_tasks(task_list=None):
-    if task_list is None:
-        task_list = tasks
-    return len(task_list)
