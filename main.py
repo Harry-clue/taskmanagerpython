@@ -1,4 +1,4 @@
-# Import functions from task_manager.task_utils package
+# Import functions from the task utilities module
 from task_utils import (
     add_task,
     mark_task_as_complete,
@@ -30,9 +30,9 @@ def main():
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":
-            calculate_progress()
+            print(f"Progress: {calculate_progress():.2f}%")
         elif choice == "5":
-            check_number_of_tasks()
+            print(f"Number of tasks: {check_number_of_tasks()}")
         elif choice == "6":
             print("Exiting the program...")
             break
