@@ -1,11 +1,24 @@
-# Import functions from the task utilities module
-from task_utils import (
-    add_task,
-    mark_task_as_complete,
-    view_pending_tasks,
-    calculate_progress,
-    check_number_of_tasks
-)
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+try:
+    from .task_utils import (
+        add_task,
+        mark_task_as_complete,
+        view_pending_tasks,
+        calculate_progress,
+        check_number_of_tasks
+    )
+except ImportError:
+    from task_utils import (
+        add_task,
+        mark_task_as_complete,
+        view_pending_tasks,
+        calculate_progress,
+        check_number_of_tasks
+    )
 
 # Define the main function
 def main():
@@ -23,10 +36,16 @@ def main():
             title = input("Enter task title: ")
             description = input("Enter task description: ")
             due_date = input("Enter task due date (YYYY-MM-DD): ")
-            add_task(title,description,due_date)
+            try:
+                add_task(title, description, due_date)
+            except ValueError as error:
+                print(error)
         elif choice == "2":
             index = input("Enter task ID: ")
-            mark_task_as_complete(int(index))
+            try:
+                mark_task_as_complete(int(index))
+            except (ValueError, IndexError) as error:
+                print(error)
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":

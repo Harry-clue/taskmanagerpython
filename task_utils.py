@@ -1,7 +1,15 @@
-# Import validation functions
-from validation import validate_task_due_date
-from validation import validate_task_description
-from validation import validate_task_title
+try:
+    from .validation import (
+        validate_task_due_date,
+        validate_task_description,
+        validate_task_title
+    )
+except ImportError:
+    from validation import (
+        validate_task_due_date,
+        validate_task_description,
+        validate_task_title
+    )
 
 
 # Define tasks list
