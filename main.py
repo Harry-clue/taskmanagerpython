@@ -1,9 +1,77 @@
-from task_utils import (
-    add_task,
-    calculate_progress,
-    mark_task_as_complete,
-    view_pending_tasks,
-)
+from datetime import datetime
+
+try:
+    from task_utils import (
+        add_task,
+        calculate_progress,
+        mark_task_as_complete,
+        view_pending_tasks,
+    )
+except ImportError:
+    tasks = [{
+        "title": "Groceries",
+        "description": "Shop at Market Basket for food",
+        "due_date": "2024-06-26",
+        "completed": True
+    }]
+
+    def validate_task_title(title):
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("Task title cannot be empty.")
+        if len(title) > 100:
+            raise ValueError("Task title cannot exceed 100 characters.")
+        return True
+
+    def validate_task_description(description):
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError("Task description cannot be empty.")
+        if len(description) > 500:
+            raise ValueError("Task description cannot exceed 500 characters.")
+        return True
+
+    def validate_due_date(due_date):
+        if not isinstance(due_date, str) or not due_date.strip():
+            raise ValueError("Task due date cannot be empty.")
+        try:
+            datetime.strptime(due_date, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("Invalid date format. Please use YYYY-MM-DD.")
+        return True
+
+    def add_task(title, description, due_date):
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+        tasks.append({
+            "title": title,
+            "description": description,
+            "due_date": due_date,
+            "completed": False
+        })
+        print("Task added successfully!")
+
+    def mark_task_as_complete(index):
+        if not isinstance(index, int) or index < 0 or index >= len(tasks):
+            raise IndexError("Invalid task index.")
+        tasks[index]["completed"] = True
+        print("Task marked as complete!")
+
+    def view_pending_tasks():
+        pending_tasks = [task for task in tasks if not task["completed"]]
+        if not pending_tasks:
+            print("No pending tasks.")
+        else:
+            for index, task in enumerate(tasks):
+                if not task["completed"]:
+                    print(f"{index}. {task['title']} - {task['description']} (Due: {task['due_date']})")
+        return pending_tasks
+
+    def calculate_progress():
+        total_tasks = len(tasks)
+        if total_tasks == 0:
+            return 0.0
+        completed_tasks = sum(1 for task in tasks if task["completed"])
+        return (completed_tasks / total_tasks) * 100
 
 # Define the main function
 def main():
